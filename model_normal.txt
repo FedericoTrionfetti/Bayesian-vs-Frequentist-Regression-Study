@@ -1,0 +1,27 @@
+
+model {
+  for (i in 1:n) {
+    G3[i]      ~ dnorm(mu[i], tau)
+    G3_pred[i] ~ dnorm(mu[i], tau)     # <-- posterior-predictive
+    mu[i]       <- b0
+                 + b_age*age[i]
+                 + b_famrel*famrel[i]
+                 + b_absences*absences[i]
+                 + b_G1*G1[i]
+                 + b_G2*G2[i]
+  }
+
+  # Priors
+  b0          ~ dnorm(0, 0.001)    # intercept
+  b_age       ~ dnorm(0, 0.001)
+  b_famrel    ~ dnorm(0, 0.001)
+  b_absences  ~ dnorm(0, 0.001)
+  b_G1        ~ dnorm(0, 0.001)
+  b_G2        ~ dnorm(0, 0.001)
+
+  tau         ~ dgamma(0.01, 0.01)
+
+  # derived
+  sigma2 <- 1 / tau
+  sigma  <- sqrt(sigma2)
+}

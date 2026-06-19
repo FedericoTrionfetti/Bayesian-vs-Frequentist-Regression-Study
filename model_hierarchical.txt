@@ -1,0 +1,33 @@
+
+model {
+  for (i in 1:n) {
+    G3[i] ~ dnorm(mu[i], tau)
+    mu[i] <- b0[school[i]]
+           + b_age       * age[i]
+           + b_famrel    * famrel[i]
+           + b_absences  * absences[i]
+           + b_G1        * G1[i]
+           + b_G2        * G2[i]
+  }
+
+  # Fixed‐effect priors
+  b_age      ~ dnorm(0, 0.001)
+  b_famrel   ~ dnorm(0, 0.001)
+  b_absences ~ dnorm(0, 0.001)
+  b_G1       ~ dnorm(0, 0.001)
+  b_G2       ~ dnorm(0, 0.001)
+  tau        ~ dgamma(0.01, 0.01)
+
+  # Random intercepts for each school
+  for (j in 1:n_schools) {
+    b0[j] ~ dnorm(mu_b0, tau_b0)
+  }
+
+  # Hyperpriors
+  mu_b0   ~ dnorm(0, 0.001)
+  tau_b0  ~ dgamma(0.01, 0.01)
+
+  # Derived quantities
+  sigma      <- sqrt(1 / tau)
+  sigma_b0   <- 1 / sqrt(tau_b0)
+}

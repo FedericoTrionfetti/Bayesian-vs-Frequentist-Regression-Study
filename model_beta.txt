@@ -1,0 +1,29 @@
+
+model {
+  for (i in 1:n) {
+    G3[i] ~ dbeta(alpha[i], beta_par[i])
+    logit(mu[i]) <- b0
+                   + b_age       * age[i]
+                   + b_famrel    * famrel[i]
+                   + b_absences  * absences[i]
+                   + b_G1        * G1[i]
+                   + b_G2        * G2[i]
+  
+    alpha[i]    <- mu[i] * phi
+    beta_par[i] <- (1 - mu[i]) * phi
+  }
+
+  # Priors on regression coefficients
+  b0          ~ dnorm(0, 0.001)    
+  b_age       ~ dnorm(0, 0.001)
+  b_famrel    ~ dnorm(0, 0.001)
+  b_absences  ~ dnorm(0, 0.001)
+  b_G1        ~ dnorm(0, 0.001)
+  b_G2        ~ dnorm(0, 0.001)
+
+  # Prior on precision φ
+  phi         ~ dgamma(0.01, 0.01)
+
+  # Derived dispersion measure
+  disp        <- 1 / (1 + phi)
+}

@@ -1,0 +1,80 @@
+
+model {
+  for (i in 1:n) {
+    G3[i] ~ dnorm(mu[i], tau)
+    mu[i] <- b0
+      + b1  * school[i]
+      + b2  * sex[i]
+      + b3  * age[i]
+      + b4  * address[i]
+      + b5  * famsize[i]
+      + b6  * Pstatus[i]
+      + b7  * Medu[i]
+      + b8  * Fedu[i]
+      + b9  * Mjob[i]
+      + b10 * Fjob[i]
+      + b11 * reason[i]
+      + b12 * guardian[i]
+      + b13 * traveltime[i]
+      + b14 * studytime[i]
+      + b15 * failures[i]
+      + b16 * schoolsup[i]
+      + b17 * famsup[i]
+      + b18 * paid[i]
+      + b19 * activities[i]
+      + b20 * nursery[i]
+      + b21 * higher[i]
+      + b22 * internet[i]
+      + b23 * romantic[i]
+      + b24 * famrel[i]
+      + b25 * freetime[i]
+      + b26 * goout[i]
+      + b27 * Dalc[i]
+      + b28 * Walc[i]
+      + b29 * health[i]
+      + b30 * absences[i]
+      + b31 * G1[i]
+      + b32 * G2[i]
+  }
+
+  # Priors
+  b0  ~ dnorm(0, 0.001)
+  b1  ~ dnorm(0, 0.001)
+  b2  ~ dnorm(0, 0.001)
+  b3  ~ dnorm(0, 0.001)
+  b4  ~ dnorm(0, 0.001)
+  b5  ~ dnorm(0, 0.001)
+  b6  ~ dnorm(0, 0.001)
+  b7  ~ dnorm(0, 0.001)
+  b8  ~ dnorm(0, 0.001)
+  b9  ~ dnorm(0, 0.001)
+  b10 ~ dnorm(0, 0.001)
+  b11 ~ dnorm(0, 0.001)
+  b12 ~ dnorm(0, 0.001)
+  b13 ~ dnorm(0, 0.001)
+  b14 ~ dnorm(0, 0.001)
+  b15 ~ dnorm(0, 0.001)
+  b16 ~ dnorm(0, 0.001)
+  b17 ~ dnorm(0, 0.001)
+  b18 ~ dnorm(0, 0.001)
+  b19 ~ dnorm(0, 0.001)
+  b20 ~ dnorm(0, 0.001)
+  b21 ~ dnorm(0, 0.001)
+  b22 ~ dnorm(0, 0.001)
+  b23 ~ dnorm(0, 0.001)
+  b24 ~ dnorm(0, 0.001)
+  b25 ~ dnorm(0, 0.001)
+  b26 ~ dnorm(0, 0.001)
+  b27 ~ dnorm(0, 0.001)
+  b28 ~ dnorm(0, 0.001)
+  b29 ~ dnorm(0, 0.001)
+  b30 ~ dnorm(0, 0.001)
+  b31 ~ dnorm(0, 0.001)
+  b32 ~ dnorm(0, 0.001)
+
+  tau ~ dgamma(0.01, 0.01)
+
+  # Derived
+  sigma2 <- 1 / tau
+  sigma  <- sqrt(sigma2)
+}
